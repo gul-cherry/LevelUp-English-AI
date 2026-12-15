@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Adapt English learning materials to CEFR levels with AI." />
+  <title>LevelUp English AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">L</span><span>levelup<span class="brand-light">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#workspace"><span>✦</span> Text adapter</a>
+      <a class="nav-item" href="#how-it-works"><span>▤</span> How it works</a>
+      <div class="sidebar-bottom">
+        <div class="side-orb">✧</div>
+        <p class="side-note">One text.<br><strong>Every learner.</strong></p>
+        <span class="side-caption">AI-powered English learning</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="workspace">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Text adapter</strong></div>
+        <div class="top-pill"><span class="status-dot"></span> AI learning studio</div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow"><span>✦</span> YOUR PERSONAL AI LEARNING TOOL</div>
+        <h1>English that meets<br><span>your level.</span></h1>
+        <p class="hero-copy">Transform any English text into learning material that feels just right — from beginner to advanced.</p>
+        <div class="hero-tags"><span>CEFR-based</span><span>Smart adaptation</span><span>Made for learners</span></div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel input-panel">
+          <div class="panel-heading">
+            <div><div class="step-label">STEP 01</div><h2>Start with your text</h2></div>
+            <span class="panel-icon">Aa</span>
+          </div>
+          <label class="field-label" for="sourceText">PASTE YOUR ENGLISH TEXT</label>
+          <textarea id="sourceText" maxlength="12000" placeholder="Paste an article, a textbook paragraph, a story, or any English learning material here..."></textarea>
+          <div class="text-meta"><span id="charCount">0 / 12,000 characters</span><button class="text-button" id="clearBtn" type="button">Clear text</button></div>
+          <div class="sample-row"><span class="sample-label">Need a sample?</span><button id="sampleBtn" class="sample-button" type="button">Try a sample text <span>↗</span></button></div>
+          <div class="divider"></div>
+          <div class="panel-heading level-heading">
+            <div><div class="step-label">STEP 02</div><h2>Choose the target level</h2></div>
+            <span class="cefr-label">CEFR</span>
+          </div>
+          <div class="level-grid" id="levelGrid">
+            <button class="level-card" data-level="A1"><strong>A1</strong><span>Beginner</span></button>
+            <button class="level-card" data-level="A2"><strong>A2</strong><span>Elementary</span></button>
+            <button class="level-card selected" data-level="B1"><strong>B1</strong><span>Intermediate</span></button>
+            <button class="level-card" data-level="B2"><strong>B2</strong><span>Upper-inter.</span></button>
+            <button class="level-card" data-level="C1"><strong>C1</strong><span>Advanced</span></button>
+            <button class="level-card" data-level="C2"><strong>C2</strong><span>Proficient</span></button>
+          </div>
+          <button id="adaptBtn" class="primary-button" type="button"><span>✦</span> Adapt my text <span class="button-arrow">→</span></button>
+          <p class="privacy-note"><span>⌑</span> Your text is processed to generate this result. Avoid entering personal or confidential information.</p>
+          <div id="errorBox" class="error-box" role="alert" hidden></div>
+        </div>
+
+        <div class="panel result-panel" id="resultPanel">
+          <div class="result-empty" id="emptyState">
+            <div class="empty-art"><div class="art-sheet sheet-back"></div><div class="art-sheet sheet-front"><span> A<span class="art-star">✦</span></span><i></i><i></i><i></i><b>LEVEL UP</b></div><div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div></div>
+            <div class="step-label">YOUR LEARNING SPACE</div>
+            <h2>Your adapted text<br>will appear here.</h2>
+            <p>Paste your text, select a CEFR level, and let AI reshape the material for your learning journey.</p>
+            <div class="empty-features"><span>✧ Adapted reading</span><span>✧ Vocabulary</span><span>✧ Practice tasks</span></div>
+          </div>
+          <div id="loadingState" class="loading-state" hidden>
+            <div class="loader"></div><h2>Adapting your text...</h2><p>AI is adjusting vocabulary, grammar and sentence complexity.</p>
+          </div>
+          <div id="resultContent" hidden>
+            <div class="result-topline"><div><div class="step-label">YOUR PERSONALIZED MATERIAL</div><h2>Learning result</h2></div><span class="level-result" id="resultLevel">B1</span></div>
+            <div class="result-tabs"><button class="tab active" data-tab="reading">Adapted text</button><button class="tab" data-tab="vocabulary">Vocabulary</button><button class="tab" data-tab="practice">Practice</button></div>
+            <div class="tab-content" id="readingTab"><div class="result-subtitle">ADAPTED READING</div><h3 id="resultTitle">Your text</h3><div id="adaptedText" class="adapted-text"></div></div>
+            <div class="tab-content" id="vocabularyTab" hidden><div class="result-subtitle">KEY VOCABULARY</div><div id="vocabularyList" class="vocabulary-list"></div></div>
+            <div class="tab-content" id="practiceTab" hidden><div class="result-subtitle">CHECK YOUR UNDERSTANDING</div><div id="questionsList" class="questions-list"></div><button class="secondary-button" id="checkAnswers" type="button">Check my answers</button><div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div></div>
+            <div class="result-footer"><span>✦ Generated with AI · Review before classroom use</span><button class="text-button" id="copyBtn" type="button">Copy adapted text</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="section-heading"><div><div class="step-label">SIMPLE BY DESIGN</div><h2>Learning, made more accessible.</h2></div><p>One source can become a better-fit learning experience for different English levels.</p></div>
+        <div class="how-cards">
+          <article class="how-card"><span class="how-number">01</span><div class="how-icon">▤</div><h3>Bring your material</h3><p>Start with a text from a textbook, article, or your own lesson.</p></article>
+          <article class="how-card"><span class="how-number">02</span><div class="how-icon">✧</div><h3>Select a CEFR level</h3><p>Choose the proficiency level that matches your learner's needs.</p></article>
+          <article class="how-card"><span class="how-number">03</span><div class="how-icon">↗</div><h3>Learn at your pace</h3><p>Get an adapted reading, useful vocabulary, and practice questions.</p></article>
+        </div>
+      </section>
+      <footer>LEVELUP ENGLISH AI <span>Designed for more inclusive English learning.</span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
